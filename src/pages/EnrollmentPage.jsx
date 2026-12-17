@@ -4,6 +4,7 @@ import { readError, readMessage } from "../api/api";
 import {
   deleteEnrollment,
   getAllEnrollments,
+  getEnrollmentsBetween,
   getEnrollmentsByStatus,
   updateEnrollmentStatus,
 } from "../services/enrollmentService";
@@ -13,6 +14,8 @@ const statusOptions = ["All", "APPLIED", "PAYMENT_PENDING", "COVERED", "REJECTED
 function EnrollmentPage() {
   const [items, setItems] = useState([]);
   const [status, setStatus] = useState("All");
+  const [start, setStart] = useState("");
+  const [end, setEnd] = useState("");
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -35,6 +38,20 @@ function EnrollmentPage() {
   useEffect(() => {
     loadItems();
   }, [status]);
+
+  async function handleShowBetween() {
+    setMessage("");
+    setError("");
+    setLoading(true);
+    try {
+      const response = await getEnrollmentsBetween(start, end);
+      setItems(response.data);
+    } catch (err) {
+      setError(readError(err));
+    } finally {
+      setLoading(false);
+    }
+  }
 
   async function handleStatusChange(id, newStatus) {
     setMessage("");
@@ -85,6 +102,15 @@ function EnrollmentPage() {
             ))}
           </select>
         </div>
+        <div className="field">
+          <label htmlFor="startDate">From</label>
+          <input id="startDate" type="date" value={start} onChange={(e) => setStart(e.target.value)} />
+        </div>
+        <div className="field">
+          <label htmlFor="endDate">To</label>
+          <input id="endDate" type="date" value={end} onChange={(e) => setEnd(e.target.value)} />
+        </div>
+        <button type="button" className="btn btn-secondary" onClick={handleShowBetween}>Show</button>
       </div>
 
       {loading && <p>Loading...</p>}
