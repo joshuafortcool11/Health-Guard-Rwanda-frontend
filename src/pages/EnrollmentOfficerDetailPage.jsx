@@ -3,11 +3,11 @@ import { Link, useParams } from "react-router";
 import { readError, readMessage } from "../api/api";
 import { getAllHouseholdCategories } from "../services/householdCategoryService";
 import { getFreeSectors } from "../services/sectorService";
+import { getCitizensOfEnrollmentOfficer } from "../services/citizenService";
 import {
-  addHouseholdCategoryToOfficer,
-  getCitizensOfEnrollmentOfficer,
+  addHouseholdCategoryToEnrollmentOfficer,
+  changeEnrollmentOfficerSector,
   getEnrollmentOfficerById,
-  updateEnrollmentOfficerSector,
 } from "../services/enrollmentOfficerService";
 
 function EnrollmentOfficerDetailPage() {
@@ -33,7 +33,8 @@ function EnrollmentOfficerDetailPage() {
   }
 
   async function loadSelections() {
-    const [hcRes, secRes] = await Promise.all([getAllHouseholdCategories(), getFreeSectors()]);
+    const hcRes = await getAllHouseholdCategories();
+    const secRes = await getFreeSectors();
     setHouseholdCategories(hcRes.data || []);
     setFreeSectors(secRes.data || []);
     if (hcRes.data && hcRes.data.length > 0) {
@@ -66,7 +67,7 @@ function EnrollmentOfficerDetailPage() {
     setMessage("");
     setError("");
     try {
-      const response = await addHouseholdCategoryToOfficer(id, chosenHouseholdCategoryId);
+      const response = await addHouseholdCategoryToEnrollmentOfficer(id, chosenHouseholdCategoryId);
       setMessage(readMessage(response.data, "Household category added successfully"));
       await loadOfficer();
     } catch (err) {
@@ -78,7 +79,7 @@ function EnrollmentOfficerDetailPage() {
     setMessage("");
     setError("");
     try {
-      const response = await updateEnrollmentOfficerSector(id, chosenSectorNumber);
+      const response = await changeEnrollmentOfficerSector(id, chosenSectorNumber);
       setMessage(readMessage(response.data, "Sector updated successfully"));
       await loadOfficer();
       await loadSelections();

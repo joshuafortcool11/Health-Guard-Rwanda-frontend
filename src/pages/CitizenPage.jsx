@@ -5,7 +5,7 @@ import {
   createCitizen,
   deleteCitizen,
   getAllCitizens,
-  searchCitizensByVillage,
+  getCitizensByVillage,
   updateCitizen,
 } from "../services/citizenService";
 
@@ -102,7 +102,7 @@ function CitizenPage() {
     setNotFoundText("");
     setLoading(true);
     try {
-      const response = await searchCitizensByVillage(searchVillage.trim());
+      const response = await getCitizensByVillage(searchVillage.trim());
       setItems(response.data);
       if (Array.isArray(response.data) && response.data.length === 0) {
         setNotFoundText("No citizen found");

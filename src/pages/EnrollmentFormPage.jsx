@@ -16,11 +16,16 @@ function EnrollmentFormPage() {
   useEffect(() => {
     async function loadData() {
       try {
-        const [cRes, oRes] = await Promise.all([getAllCitizens(), getAllEnrollmentOfficers()]);
+        const cRes = await getAllCitizens();
+        const oRes = await getAllEnrollmentOfficers();
         setCitizens(cRes.data || []);
         setOfficers(oRes.data || []);
-        if (cRes.data && cRes.data.length > 0) setForm((f) => ({ ...f, citizenId: String(cRes.data[0].id) }));
-        if (oRes.data && oRes.data.length > 0) setForm((f) => ({ ...f, enrollmentOfficerId: String(oRes.data[0].id) }));
+        if (cRes.data && cRes.data.length > 0) {
+          setForm((f) => ({ ...f, citizenId: String(cRes.data[0].id) }));
+        }
+        if (oRes.data && oRes.data.length > 0) {
+          setForm((f) => ({ ...f, enrollmentOfficerId: String(oRes.data[0].id) }));
+        }
       } catch (err) {
         setError(readError(err));
       }
