@@ -1,8 +1,8 @@
-# HealthGuard Rwanda Frontend
+﻿# HealthGuard Rwanda Frontend
 
 ## Student
-- Names: (add your names)
-- Student ID: (add your student ID)
+- Names: Iradukunda Joshua
+- Student ID: 27967
 
 ## Project
 HealthGuard Rwanda frontend (React + Vite). This app manages household categories, sectors, citizens, enrollment officers, enrollments, and coverage verifications by calling the HealthGuard Rwanda Spring Boot backend.
