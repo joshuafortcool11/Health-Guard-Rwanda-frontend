@@ -30,3 +30,6 @@ Open the URL shown by Vite (usually `http://localhost:5173`).
 ## Notes
 - Frontend API base URL is configured in `src/api/api.js`.
 - CORS must allow `http://localhost:5173` in the backend.
+
+## Frontend URL
+- Vite dev server: `http://localhost:5173`
